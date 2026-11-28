@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard | SalesML{% endblock %}
+{% block content %}
+<div class="hero"><div><p class="eyebrow">SALES ANALYTICS & ML</p><h1>Business intelligence dashboard</h1><p>Explore transaction performance and generate machine-learning sales predictions.</p></div><a class="btn" href="{% url 'predict' %}">Make a prediction →</a></div>
+<div class="grid four">
+<div class="card stat"><span>Total Sales</span><strong>${{ total_sales|floatformat:0 }}</strong><small>18,045 transactions</small></div>
+<div class="card stat"><span>Total Profit</span><strong>${{ total_profit|floatformat:0 }}</strong><small>Dataset profit</small></div>
+<div class="card stat"><span>Orders</span><strong>{{ orders }}</strong><small>2022–2025 records</small></div>
+<div class="card stat"><span>Returns</span><strong>{{ returns }}</strong><small>Return-flagged records</small></div>
+</div>
+<div class="grid two">
+<section class="card"><h2>Sales by year</h2><div class="bars">{% for year,value in monthly.items %}<div class="barrow"><span>{{ year }}</span><div class="bar"><i style="width:{% widthratio value total_sales 100 %}%"></i></div><b>${{ value|floatformat:0 }}</b></div>{% endfor %}</div></section>
+<section class="card"><h2>Top product categories</h2>{% for cat,value in categories.items %}<div class="listrow"><span>{{ cat }}</span><b>${{ value|floatformat:0 }}</b></div>{% endfor %}</section>
+</div>
+<div class="card"><h2>Your prediction activity</h2><div class="grid three"><div><span class="muted">Predictions</span><h2>{{ prediction_count }}</h2></div><div><span class="muted">Predicted sales total</span><h2>${{ prediction_total|floatformat:2 }}</h2></div><div><span class="muted">Average prediction</span><h2>${{ prediction_avg|floatformat:2 }}</h2></div></div></div>
+{% endblock %}

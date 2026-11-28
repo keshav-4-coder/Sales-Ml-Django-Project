@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("input").forEach(i=>i.setAttribute("autocomplete","off"));});

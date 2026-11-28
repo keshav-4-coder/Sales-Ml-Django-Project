@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SalesML{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="{% url 'dashboard' %}">Sales<span>ML</span></a>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'predict' %}">Predict</a>
+      <a href="{% url 'history' %}">History</a>
+      <a href="{% url 'about' %}">About</a>
+      <span class="user">Hi, {{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="navbtn">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a><a class="btn small" href="{% url 'register' %}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+{% if messages %}{% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer>SalesML • Django + Scikit-learn • Academic project</footer>
+</body></html>
