@@ -50,6 +50,4 @@ python manage.py import_sales
 - `/accounts/register/` Registration
 - `/admin/` Django admin
 
-## Video
-Record the final demonstration directly from this application. Keep your face visible throughout, show the browser and explain the Django structure, authentication, database records, ML model, prediction result and dashboard.
-# Sales-ML-django-
+
